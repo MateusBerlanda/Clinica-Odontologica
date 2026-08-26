@@ -33,6 +33,11 @@ body {
     width: 1120px;
     margin: 0 auto;
     padding: 0 16px;
+
+    @media(max-width: 1120px) {
+        width: 100%;
+    }
+
 }
 
 a {
@@ -72,6 +77,10 @@ img {
     color: var(--branco);
     border: 1px solid var(--azulEscuro);
     box-shadow: 0 4px 12px rgba(15, 61, 140, .2);
+
+    @media(max-width: 700px) {
+        width: 250px;
+    }
 }
 
 .botaoSecundario {
@@ -93,42 +102,55 @@ img {
         align-items: center;
         justify-content: space-between;
         padding: 20px;
-    }
 
-    .logo img {
-        height: 40px;
-    }
-
-    .menu {
-        display: flex;
-        gap: 16px;
-        align-items: center;
-
-
-        a {
-            font-weight: 500;
-            transition: color .2s ease, filter .2s ease;
-
-            &:hover {
-                filter: brightness(1.15);
-            }
+        @media(max-width: 750px) {
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
         }
     }
+}
 
-    /* Alias p/ não quebrar o HTML atual */
-    .menuCta {
-        display: inline-flex;
-        align-items: center;
+.logo img {
+    height: 40px;
+}
+
+.menu {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+
+    @media(max-width: 550px) {
+        flex-wrap: wrap;
         justify-content: center;
-        padding: 8px 12px;
-        border-radius: 8px;
-        font-weight: 600;
-        background: var(--azulEscuro);
-        color: var(--branco);
-        border: 1px solid var(--azulEscuro);
-        box-shadow: 0 4px 12px rgba(15, 61, 140, .2);
+    }
+
+    a {
+        font-weight: 500;
+        transition: color .2s ease, filter .2s ease;
+
+        &:hover {
+            filter: brightness(1.15);
+        }
     }
 }
+
+/* Alias p/ não quebrar o HTML atual */
+.menuCta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-weight: 600;
+    background: var(--azulEscuro);
+    color: var(--branco);
+    border: 1px solid var(--azulEscuro);
+    box-shadow: 0 4px 12px rgba(15, 61, 140, .2);
+}
+
 
 /* ====== HERO ====== */
 .hero {
@@ -141,6 +163,13 @@ img {
         gap: 40px;
         padding: 56px 0;
 
+        @media (max-width: 700px) {
+            flex-wrap: wrap;
+            justify-content: center;
+            text-align: center;
+            flex-direction: column-reverse;
+        }
+
     }
 
     .heroTexto {
@@ -148,6 +177,11 @@ img {
         display: flex;
         flex-direction: column;
         gap: 16px;
+
+        @media(max-width: 700px) {
+            align-items: center;
+            justify-content: center;
+        }
 
         .heroTitulo {
             font-size: 48px;
@@ -163,7 +197,6 @@ img {
 
     .heroImagem img {
         width: 520px;
-
     }
 
 }
@@ -178,6 +211,14 @@ img {
         grid-template-columns: 1fr 1fr 1fr 1fr;
         gap: 20px;
 
+        @media (max-width: 700px) {
+            grid-template-columns: 1fr 1fr;
+        }
+
+        @media(max-width: 450px) {
+            grid-template-columns: 1fr;
+        }
+
     }
 
     .cardServico {
@@ -191,6 +232,7 @@ img {
         gap: 10px;
         min-height: 210px;
         transition: transform .15s ease, box-shadow .15s ease;
+
 
         .icone {
             width: 56px;
@@ -233,6 +275,16 @@ img {
         align-items: center;
         gap: 40px;
 
+        @media (max-width: 700px) {
+            flex-wrap: wrap;
+            flex-direction: column;
+
+            .sobreImagem img {
+                width: 100%;
+                border-radius: 12px;
+            }
+        }
+
     }
 
     .sobreTexto {
@@ -246,8 +298,6 @@ img {
     .sobreImagem img {
         width: 500px;
         border-radius: 12px;
-
-
     }
 
 }
@@ -261,6 +311,10 @@ img {
         display: flex;
         justify-content: space-around;
         gap: 12px;
+
+        @media(max-width: 700px) {
+            flex-wrap: wrap;
+        }
     }
 
     .cardDepo {
@@ -274,11 +328,14 @@ img {
         padding: 18px;
         transition: box-shadow .15s ease, transform .15s ease;
 
-
-
         &:hover {
             box-shadow: 0 8px 24px rgba(0, 0, 0, .06);
             transform: translateY(-2px);
+        }
+
+        @media(max-width: 700px) {
+            width: 90%;
+            margin-top: 20px;
         }
 
         .depoCardTopo {
@@ -355,7 +412,11 @@ img {
         justify-content: space-between;
         gap: 40px;
 
-
+        @media(max-width: 700px) {
+            flex-direction: column;
+            text-align: center;
+            align-items: center;
+        }
     }
 
     .localizacaoInfo {
@@ -377,6 +438,15 @@ img {
             display: flex;
             gap: 12px;
             margin-top: 8px;
+
+            @media(max-width: 700px) {
+                justify-content: center;
+                gap: 40px;
+            }
+
+            @media(max-width: 450px) {
+                flex-wrap: wrap;
+            }
         }
     }
 
@@ -392,6 +462,13 @@ img {
         padding: 8px;
         width: 560px;
 
+        @media(max-width: 450px) {
+            width: 300px;
+        }
+
+        @media(max-width: 550px) {
+            width: 100%;
+        }
 
         iframe {
             width: 100%;
@@ -408,16 +485,23 @@ img {
     color: var(--branco);
     padding: 28px 0;
 
+
+
     .ctaFinalConteudo {
         display: flex;
         align-items: center;
         justify-content: space-between;
 
+        @media(max-width: 700px) {
+            flex-direction: column;
+            gap: 20px;
+        }
     }
 
     .ctaFinalTitulo {
         font-size: 24px;
         margin: 0;
+
     }
 }
 
@@ -432,6 +516,15 @@ img {
         justify-content: space-between;
         gap: 20px;
         padding: 20px 0;
+
+        @media(max-width: 700px) {
+            flex-direction: column;
+        }
+
+        @media(max-width: 450px) {
+            width: 100%;
+            text-align: center;
+        }
 
     }
 
